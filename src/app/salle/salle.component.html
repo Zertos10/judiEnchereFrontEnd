@@ -6,26 +6,22 @@
 <div class="mx-auto card col-4">
   <form class="d-flex" >
     <br/>
-    <label for="TIMER" class="form-control me-4">TIMER</label>
-    <label for="PrixActuelle" class="form-control me-4">Prix Actuel</label>
-    <input class="form-control me-0" type="text" placeholder="€" aria-label="Search">
-    <button type="button" class="btn btn-success">Enchere</button>
-  </form> 
+    <label for="TIMER" class="form-control me-4">{{salle.timeLeft}}</label>
+    <label for="PrixActuelle" class="form-control me-4">{{salle.price}} €</label>
+    <input class="form-control me-0" type="number"  placeholder="€" aria-label="Search">
+    <button type="button" class="btn btn-success">Enchère</button>
+  </form>
   <br/>
-      <img src="./assets/img/{{salles[0].image}}" class="card-img-top" alt="...">
+  <!-- Changer la fin avec l'image du produit -->
+      <img src="{{salle.product.image}}" class="card-img-top img-fluid" alt="image de {{salle.product.produit}}">
+      <!-- <img src="../../assets/img/test.png" class="card-img-top img-fluid" alt="image de {{salle.product.produit}}"> -->
+
       <div class="card-body">
-          <h5 class="card-title">{{salles[0].produit}}</h5>
-          <p class="card-text">{{salles[0].prixInital}} €<br> {{salles[0].desc}} <br>{{salles[0].type}}</p>
+          <h5 class="card-title">{{salle.product.produit}}</h5>
+          <!-- price ,description ? , type -->
+          <p class="card-text">{{salle.product.prixInital}} €<br>{{salle.product.desc}}  <br>{{salle.product.type}}</p>
       </div>
     </div>
   <br/>
-<!--
-  <form class="d-flex" >
-    <label for="TIMER" class="form-control me-4">TIMER</label>
-    <label for="PrixActuelle" class="form-control me-4">Prix Actuel</label>
-    <input class="form-control me-0" type="text" placeholder="€" aria-label="Search">
-    <button type="button" class="btn btn-success">Mise</button>
-  </form> 
--->
- 
+
 
