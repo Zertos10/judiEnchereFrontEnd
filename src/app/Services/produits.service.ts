@@ -1,20 +1,32 @@
 import { Injectable } from '@angular/core';
 import { Produit } from '../Interface/produit';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProduitsService {
+  name = '';
+  res : any = {};
 
-  constructor() { }
+  constructor(private _http: HttpClient, private router: Router) { }
+
+  getProduit(data: any){
+
+    this._http.post('http://localhost:3000/objets',data).subscribe((res:any)=>{
+      console.log(res);
+      this.res = res;
+      this.getProduits();
+    });
+   console.log(data);
+  }
+
 
   getProduits() : Produit[]
   {
     return[
-        
-    {idProduit: 1, produit:"Costume Astronaute", prixInital:" 400 000", image:"Astronaute.jpg" ,desc:"Premier costume de la naza",type:"Vetement"},
-    {idProduit: 2, produit:"Gant Michel Jackson", prixInital:" 50 000", image:"gant.jpg" ,desc:"Le gant du roi de la pop",type:"Vetement"},  
-    {idProduit: 3, produit:"PS1", prixInital:"200 000", image:"ps1.jpg" ,desc:"Premier playstation ",type:"Console jeux video"},
-  ]
+      {idProduit: this.res.id, name: this.res.name, prixInital: this.res.priceInital, image: this.res.image, desc: this.res.desc, type: this.res.type},
+     ]
   }
 }
