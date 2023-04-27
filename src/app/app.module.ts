@@ -6,13 +6,15 @@ import { AppComponent } from './app.component';
 import { ProduitComponent } from './produit/produit.component';
 import { SalleComponent } from './salle/salle.component';
 import { HomeComponent } from './home/home.component';
+import { LoginsComponent } from './logins/logins.component';
 
 @NgModule({
   declarations: [
     AppComponent, 
     ProduitComponent,
     SalleComponent,
-    HomeComponent
+    HomeComponent,
+    LoginsComponent
   ],
   imports: [
     BrowserModule,
