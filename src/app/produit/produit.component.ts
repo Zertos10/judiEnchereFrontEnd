@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ProduitsService } from '../Services/produits/produits.service';
+import { ProduitsService } from '../Services/produits.service';
 import { Produit } from '../Interface/produit';
 
 @Component({
@@ -12,12 +12,11 @@ export class ProduitComponent {
   produits: Produit[] = [];
 
   constructor(private produitService : ProduitsService){
+    
   }
   
   ngOnInit()
     {
       this.produits= this.produitService.getProduits();
     }
-
-
 }

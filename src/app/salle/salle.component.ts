@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ProduitsService } from '../Services/produits/produits.service';
+import { ProduitsService } from '../Services/produits.service';
 
 
 @Component({
