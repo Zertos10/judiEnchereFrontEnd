@@ -1,0 +1,31 @@
+
+
+  <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="./assets/img/home.jpg" class="d-block w-100" alt="...">
+      </div>
+    </div>
+  </div>
+
+
+
+
+<h1 class="text-center">Nos Enchere </h1>
+<br/><br/>
+<div class="container">
+  <div class="row">
+    <div class="mx-auto card col-3" *ngFor="let produit of produits">
+        <img src="./assets/img/{{produit.image}}" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">{{produit.produit}}</h5>
+          <p class="card-text">{{produit.prixInital}} <br> {{produit.desc}} <br> {{produit.type}}</p>
+          <a routerLink="/salles/produit/{{produit.idProduit}}" class="btn btn-primary">Aller vers la salle</a>
+        </div>
+      </div>
+</div>
+
+<br/><br/>
+
+
+
