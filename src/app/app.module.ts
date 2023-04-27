@@ -10,10 +10,12 @@ import { HomeComponent } from './home/home.component';
 import { LoginsComponent } from './logins/logins.component';
 import { FormsModule } from '@angular/forms';
 import { RegisterComponent } from './register/register.component';
+import { SocketIoConfig, SocketIoModule } from 'ngx-socket-io';
+const config: SocketIoConfig = { url: 'http://localhost:3000', options: {} };
 
 @NgModule({
   declarations: [
-    AppComponent, 
+    AppComponent,
     ProduitComponent,
     SalleComponent,
     HomeComponent,
@@ -23,8 +25,9 @@ import { RegisterComponent } from './register/register.component';
   imports: [
     BrowserModule,
     HttpClientModule,
-    AppRoutingModule, 
-    FormsModule
+    AppRoutingModule,
+    FormsModule,
+    SocketIoModule.forRoot(config)
   ],
   providers: [],
   bootstrap: [AppComponent]
