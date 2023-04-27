@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Produit } from '../Interface/produit';
-import { ProduitsService } from '../Services/produits.service';
+import { ProduitsService } from '../Services/produits/produits.service';
 
 @Component({
   selector: 'app-home',

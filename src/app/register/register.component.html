@@ -1,0 +1,11 @@
+<div class="login-page">
+    <div class="form">
+        <form class="login-form " #register="ngForm" (ngSubmit)="submitRegi(register.value)">
+            <input type="text" placeholder="name" name="name" ngModel/>
+            <input type="password" placeholder="password" name="passwordRegi" ngModel />
+            <input type="text" placeholder="email address" name="email" ngModel/>
+            <button>create</button>
+            <p class="message">Already registered? <a routerLink="/login">Sign In</a></p>
+        </form>
+    </div>
+</div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Produit } from '../Interface/produit';
+import { Produit } from '../../Interface/produit';
 
 @Injectable({
   providedIn: 'root'

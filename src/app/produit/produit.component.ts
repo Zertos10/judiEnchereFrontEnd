@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ProduitsService } from '../Services/produits.service';
+import { ProduitsService } from '../Services/produits/produits.service';
 import { Produit } from '../Interface/produit';
 
 @Component({
