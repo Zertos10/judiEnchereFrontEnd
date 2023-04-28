@@ -14,19 +14,17 @@ export class ProduitsService {
 
   getProduit(data: any){
 
-    this._http.post('http://localhost:3000/objets',data).subscribe((res:any)=>{
-      console.log(res);
-      this.res = res;
-      this.getProduits();
-    });
-   console.log(data);
+
   }
 
-
-  getProduits() : Produit[]
+  getProduits() : Promise<Produit[]>
   {
-    return[
-      {idProduit: this.res.id, name: this.res.name, prixInital: this.res.priceInital, image: this.res.image, desc: this.res.desc, type: this.res.type},
-     ]
+    return new Promise<Produit[]>((resolve, reject) => {
+      this._http.get('http://172.16.8.17:3000/objets').subscribe((res:any)=>{
+        this.res = res;
+        resolve(res)
+      });
+    })
+
   }
 }

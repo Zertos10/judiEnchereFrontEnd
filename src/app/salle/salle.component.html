@@ -2,6 +2,18 @@
 <br/>
 <h1 class="text-center">Salle</h1>
 <br/>
+<div *ngIf="endOfAuction as true">
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <div>
+      <h4 class="alert-heading">Attention !</h4>
+      <p>Fin de l'anchère !</p>
+      <div *ngIf="winner">
+          {{winner.winnerName}} à remporter {{winner.produit.name}} l'enchère pour un prix final de {{winner.finalBid}} €
+      </div>
+      <hr>
+    </div>
+  </div>
+</div>
 
 <div class="mx-auto card col-4">
   <div class="d-flex">
@@ -9,11 +21,11 @@
     <label for="TIMER" class="form-control me-4">{{salle.timeLeft}}</label>
     <label for="PrixActuelle" class="form-control me-4">{{salle.price}} €</label>
     <input class="form-control me-0" type="number"  placeholder="€" name="bidInput" [(ngModel)]="bidInput"aria-label="Search">
-    <button type="button" (click)="addBid()" class="btn btn-success">Enchère</button>
+    <button type="button" (click)="addBid()" id="enchereBtn" class="btn btn-success ">Enchère</button>
   <br/>
   </div>
   <!-- Changer la fin avec l'image du produit -->
-      <img src="{{salle.product.image}}" class="card-img-top img-fluid" alt="image de {{salle.product.name}}">
+      <img src="{{salle.product.image}}"  class="card-img-top img-fluid" alt="image de {{salle.product.name}}">
       <!-- <img src="../../assets/img/test.png" class="card-img-top img-fluid" alt="image de {{salle.product.produit}}"> -->
 
       <div class="card-body">

@@ -12,10 +12,11 @@ export class HomeComponent {
   produits: Produit[] = [];
   constructor(private produitsService : ProduitsService){
   }
-  
+
   ngOnInit()
     {
-      this.produits= this.produitsService.getProduits();
+       this.produitsService.getProduits().then((res:Produit[])=>{this.produits = res});
     }
+
 
 }

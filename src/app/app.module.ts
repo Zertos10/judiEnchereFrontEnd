@@ -11,7 +11,11 @@ import { LoginsComponent } from './logins/logins.component';
 import { FormsModule } from '@angular/forms';
 import { RegisterComponent } from './register/register.component';
 import { SocketIoConfig, SocketIoModule } from 'ngx-socket-io';
-const config: SocketIoConfig = { url: 'http://localhost:3000', options: {} };
+const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
+  extraHeaders :{
+    "Authorization" : "Bearer :" + (localStorage.getItem("token") || "null")
+  }
+  }}
 
 @NgModule({
   declarations: [

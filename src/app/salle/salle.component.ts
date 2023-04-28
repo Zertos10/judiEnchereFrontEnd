@@ -4,6 +4,7 @@ import { ProduitsService } from '../Services/produits.service';
 import { SalleService } from '../Services/salle.service';
 import { Salle } from '../Interface/salle';
 import { Produit } from '../Interface/produit';
+import { AppService } from '../Services/app.service';
 
 
 @Component({
@@ -12,6 +13,7 @@ import { Produit } from '../Interface/produit';
   styleUrls: ['./salle.component.css']
 })
 export class SalleComponent {
+   endOfAuction = false;
 
     salle: Salle = {
       idSalle: 0,
@@ -20,8 +22,17 @@ export class SalleComponent {
       product : {} as Produit,
     }
     bidInput:string =""
+    winner : {
+      winnerName : string,
+      produit : Produit,
+      finalBid : number
+    } = {
+      winnerName : "",
+      produit : {} as Produit,
+      finalBid : 0
+    }
 
-    constructor(private activeRoute: ActivatedRoute, private produitsService: ProduitsService,private salleService: SalleService){
+    constructor(private activeRoute: ActivatedRoute, private produitsService: ProduitsService,private salleService: SalleService,private appService:AppService){
 
     }
 
@@ -29,10 +40,11 @@ export class SalleComponent {
       this.callback()
       this.callbackTimeLeft()
       this.salleService.joinRoom();
+      setInterval(()=>{this.appService.refreshToken()},50000)
 
     }
     addBid(){
-      console.log("click"+this.bidInput)
+      console.log("addBid : "+this.bidInput)
       this.salleService.addBid(Number(this.bidInput))
 
     }
@@ -41,15 +53,34 @@ export class SalleComponent {
         data.event == 'connect' ? console.log('component connect') : null;
         data.event == 'joinRoom' ? console.log('component joinRoom') : null;
         data.event == 'newBid' ? this.updateBid(data.data) : null;
-        data.event == 'endOfAuction' ? console.log('component endOfAuction') : null;
-        data.event == 'getWinner' ? console.log('component getWinner') : null;
+        data.event == 'endOfAuction' ? this.displayEndOfAuction(data.data) : null;
+        data.event == 'getWinner' ? this.getWinner(data.data) : null;
         data.event == 'getProduct' ? this.getProduct(data.data) : null;
+        data.event == 'disconnect' ? console.log('component disconnect') : null;
       })
     }
     private callbackTimeLeft(){
       this.salleService.timeLeftCallback$.subscribe((data)=>{
         this.salle.timeLeft = data
       })
+    }
+    private displayEndOfAuction(data:any){
+      this.endOfAuction = true
+      setTimeout(()=>{this.endOfAuction = false},5000)
+    }
+    private getWinner(data:any){
+      this.winner = {
+        winnerName : data.winner,
+        produit : {
+          idProduit: data.product.idProduit,
+          desc : data.product.desc,
+          image : data.product.image,
+          prixInital : String(data.product.prixInital),
+          name : data.product.name,
+          type : data.product.type
+        },
+        finalBid : data.finalBid
+        }
     }
     private getProduct(data:any){
       this.salle.price = Number(data.priceInitial)
@@ -63,6 +94,7 @@ export class SalleComponent {
       }
     }
     private updateBid(amount:any){
+      console.log("response bid : "+amount)
       this.salle.price = amount
     }
     ngOnDestroy(){

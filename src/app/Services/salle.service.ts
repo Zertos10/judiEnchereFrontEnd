@@ -23,18 +23,8 @@ export class SalleService {
     this.socket.emit('leaveRoom', 'room1');
   }
   addBid(amount:number){
-    const token = localStorage.getItem("token")
-    if(token == null) return console.log("not connected")
-    else{
-      this.socket = new Socket({url:'http://localhost:3000',options:{
-        extraHeaders :{
-          Authorization: "Bearer : "+  token
-        }
-      }})
-      this.socket.emit('addBid', amount);
-    }
-
-
+    console.log('addBid : '+amount)
+    this.socket.emit('addBid', {amount : amount})
   }
   registerListeners(){
     this.socket.on('connect',this.connect.bind(this))
