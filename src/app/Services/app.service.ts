@@ -9,7 +9,6 @@ export class AppService {
   constructor(private http:HttpClient) {
   }
   refreshToken(){
-    console.log("refresh")
     const token = localStorage.getItem("token")
     const refresh_token = localStorage.getItem("refreshtoken")
     if(token == null && refresh_token == null) return console.log("not connected")
@@ -23,7 +22,6 @@ export class AppService {
           localStorage.setItem("refreshtoken",res.refresh_token)
         }
       })
-      console.log("refresh")
     }
   }
 }
