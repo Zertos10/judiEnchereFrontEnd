@@ -5,9 +5,9 @@
 <div class="container">
     <div class="row">
     <div class="card col-3" *ngFor="let produit of produits">
-        <img src="./assets/img/{{produit.image}}" class="card-img-top" alt="...">
+        <img src="{{produit.image}}" class="card-img-top" alt="...">
         <div class="card-body">
-            <h5 class="card-title">{{produit.produit}}</h5>
+            <h5 class="card-title">{{produit.name}}</h5>
             <p class="card-text">{{produit.prixInital}} €<br> {{produit.desc}} <br>{{produit.type}}</p>
         </div>
 </div>

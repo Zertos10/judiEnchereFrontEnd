@@ -4,6 +4,7 @@ import { HomeComponent } from './home/home.component';
 import { SalleComponent } from './salle/salle.component';
 import { ProduitComponent } from './produit/produit.component';
 import { LoginsComponent } from './logins/logins.component';
+import { RegisterComponent } from './register/register.component';
 
 const routes: Routes = [
   {path:'', redirectTo:'home', pathMatch:'full'},
@@ -12,7 +13,9 @@ const routes: Routes = [
   {path:'produit', component:ProduitComponent},
   {path: 'salles/produit/:id', component:SalleComponent},
   {path: 'produit/:id', component:HomeComponent},
-  {path: 'login', component:LoginsComponent}
+  {path: 'login', component:LoginsComponent},
+  {path: 'register', component:RegisterComponent}
+
 ];
 
 @NgModule({

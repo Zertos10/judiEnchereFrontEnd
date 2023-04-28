@@ -19,6 +19,7 @@ export class SalleComponent {
       price : 0,
       product : {} as Produit,
     }
+    bidInput:string =""
 
     constructor(private activeRoute: ActivatedRoute, private produitsService: ProduitsService,private salleService: SalleService){
 
@@ -28,6 +29,11 @@ export class SalleComponent {
       this.callback()
       this.callbackTimeLeft()
       this.salleService.joinRoom();
+
+    }
+    addBid(){
+      console.log("click"+this.bidInput)
+      this.salleService.addBid(Number(this.bidInput))
 
     }
     private callback(){
@@ -52,7 +58,7 @@ export class SalleComponent {
         desc : data.description,
         image : data.image,
         prixInital : String(data.priceInitial),
-        produit : data.name,
+        name : data.name,
         type : data.type
       }
     }

@@ -4,20 +4,20 @@
 <br/>
 
 <div class="mx-auto card col-4">
-  <form class="d-flex" >
+  <div class="d-flex">
     <br/>
     <label for="TIMER" class="form-control me-4">{{salle.timeLeft}}</label>
     <label for="PrixActuelle" class="form-control me-4">{{salle.price}} €</label>
-    <input class="form-control me-0" type="number"  placeholder="€" aria-label="Search">
-    <button type="button" class="btn btn-success">Enchère</button>
-  </form>
+    <input class="form-control me-0" type="number"  placeholder="€" name="bidInput" [(ngModel)]="bidInput"aria-label="Search">
+    <button type="button" (click)="addBid()" class="btn btn-success">Enchère</button>
   <br/>
+  </div>
   <!-- Changer la fin avec l'image du produit -->
-      <img src="{{salle.product.image}}" class="card-img-top img-fluid" alt="image de {{salle.product.produit}}">
+      <img src="{{salle.product.image}}" class="card-img-top img-fluid" alt="image de {{salle.product.name}}">
       <!-- <img src="../../assets/img/test.png" class="card-img-top img-fluid" alt="image de {{salle.product.produit}}"> -->
 
       <div class="card-body">
-          <h5 class="card-title">{{salle.product.produit}}</h5>
+          <h5 class="card-title">{{salle.product.name}}</h5>
           <!-- price ,description ? , type -->
           <p class="card-text">{{salle.product.prixInital}} €<br>{{salle.product.desc}}  <br>{{salle.product.type}}</p>
       </div>
