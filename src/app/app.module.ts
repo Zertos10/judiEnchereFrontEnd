@@ -11,6 +11,8 @@ import { LoginsComponent } from './logins/logins.component';
 import { FormsModule } from '@angular/forms';
 import { RegisterComponent } from './register/register.component';
 import { SocketIoConfig, SocketIoModule } from 'ngx-socket-io';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HeaderComponent } from './header/header.component';
 const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
   extraHeaders :{
     "Authorization" : "Bearer :" + (localStorage.getItem("token") || "null")
@@ -31,7 +33,9 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     HttpClientModule,
     AppRoutingModule,
     SocketIoModule.forRoot(config),
-    FormsModule
+    FormsModule,
+    BrowserAnimationsModule,
+    HeaderComponent
   ],
   providers: [],
   bootstrap: [AppComponent]
