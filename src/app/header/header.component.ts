@@ -6,6 +6,7 @@ import {MatButtonModule} from '@angular/material/button';
 import { AppRoutingModule } from '../app-routing.module';
 import { CommonModule } from '@angular/common';
 import {MatCardModule} from '@angular/material/card';
+import { LoginsComponent } from '../logins/logins.component';
 
 
 
@@ -21,6 +22,7 @@ import {MatCardModule} from '@angular/material/card';
     MatCardModule,
     AppRoutingModule,
     MatMenuModule,
+    LoginsComponent,
     CommonModule],
 })
 export class HeaderComponent {

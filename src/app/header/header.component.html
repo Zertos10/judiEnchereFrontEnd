@@ -18,8 +18,11 @@
   <span *ngIf="authenticated; then showAccountMenu else showLogin"></span>
 </mat-menu>
 <ng-template #showLogin>
-  <button mat-menu-item mat-menu-item routerLink="/login">Se connecter</button>
-  <button mat-menu-item routerLink="/register">S'inscrire</button>
+  <div (click)="$event.stopPropagation();" class="login_component">
+    <p class="title_login">Se connecter à votre compte</p>
+    <app-logins></app-logins>
+  </div>
+
 </ng-template>
 <ng-template #showAccountMenu>
   <button mat-menu-item routerLink="/account">Mon compte</button>

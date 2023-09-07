@@ -8,7 +8,7 @@ import { ProduitComponent } from './produit/produit.component';
 import { SalleComponent } from './salle/salle.component';
 import { HomeComponent } from './home/home.component';
 import { LoginsComponent } from './logins/logins.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RegisterComponent } from './register/register.component';
 import { SocketIoConfig, SocketIoModule } from 'ngx-socket-io';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -25,7 +25,6 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     ProduitComponent,
     SalleComponent,
     HomeComponent,
-    LoginsComponent,
     RegisterComponent
   ],
   imports: [
@@ -33,9 +32,11 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     HttpClientModule,
     AppRoutingModule,
     SocketIoModule.forRoot(config),
-    FormsModule,
     BrowserAnimationsModule,
-    HeaderComponent
+    LoginsComponent,
+    HeaderComponent,
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
