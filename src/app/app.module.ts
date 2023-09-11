@@ -13,6 +13,10 @@ import { RegisterComponent } from './register/register.component';
 import { SocketIoConfig, SocketIoModule } from 'ngx-socket-io';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HeaderComponent } from './header/header.component';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { FormValidatorDirective } from './form-validator.directive';
 const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
   extraHeaders :{
     "Authorization" : "Bearer :" + (localStorage.getItem("token") || "null")
@@ -24,8 +28,9 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     AppComponent,
     ProduitComponent,
     SalleComponent,
+    RegisterComponent,
     HomeComponent,
-    RegisterComponent
+    FormValidatorDirective,
   ],
   imports: [
     BrowserModule,
@@ -36,7 +41,10 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     LoginsComponent,
     HeaderComponent,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule
   ],
   providers: [],
   bootstrap: [AppComponent]
