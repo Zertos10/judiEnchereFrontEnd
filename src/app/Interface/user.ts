@@ -9,6 +9,7 @@ export interface UserRegister {
     zipCode: string,
     country: string
   }
+  termsAndCondition : boolean
 }
 export interface UserLogin {
   email: string,

@@ -17,6 +17,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { FormValidatorDirective } from './form-validator.directive';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+
 const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
   extraHeaders :{
     "Authorization" : "Bearer :" + (localStorage.getItem("token") || "null")
@@ -44,7 +46,8 @@ const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
     FormsModule,
     MatInputModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatCheckboxModule
   ],
   providers: [],
   bootstrap: [AppComponent]

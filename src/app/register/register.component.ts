@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { FormValidatorDirective } from '../form-validator.directive';
 import { RegisterService } from '../Services/logins/register.service';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/compiler';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrls: ['./register.component.css'],
 })
 export class RegisterComponent {
   constructor(private registerService:RegisterService) { }
@@ -28,8 +27,9 @@ export class RegisterComponent {
       street: new FormControl('',[Validators.nullValidator]),
       city: new FormControl('',[Validators.nullValidator]),
       zipCode: new FormControl('',[Validators.nullValidator]),
-      country: new FormControl('',[Validators.nullValidator])
-    })
+      country: new FormControl('',[Validators.nullValidator]),
+      termsAndConditions: new FormControl(false,[Validators.requiredTrue])
+    }),
   })
   passwordField = this.registerForm.controls.passwordField as FormGroup;
 
@@ -37,26 +37,27 @@ export class RegisterComponent {
 
   }
   submitRegister(){
-    console.log(this.registerForm.controls.passwordField.value)
-   }
+    if(this.registerForm.valid){
+      const e= this.registerService.registerUser({
+        lastName: this.registerForm.controls.lastName.value ?? '',
+        firstName: this.registerForm.controls.firstName.value ?? '',
+        email: this.registerForm.controls.email.value ?? '',
+        password: this.registerForm.controls.passwordField.value.password ?? '',
+        deliveryAddress: {
+          street: this.registerForm.controls.deliveryAddress.value.street ?? '',
+          city: this.registerForm.controls.deliveryAddress.value.city ?? '',
+          zipCode: this.registerForm.controls.deliveryAddress.value.zipCode ?? '',
+          country: this.registerForm.controls.deliveryAddress.value.country ?? ''
+        },
+        termsAndCondition : this.registerForm.controls.deliveryAddress.controls.termsAndConditions.value ?? false
+      },this.registerForm.controls.passwordField.value.passwordConfirm ?? '')
+      .then((res:string)=>{
+        
+        console.log(res)
+      }).catch((err:string)=>{  console.error(err)})
 
-   hasTouched(controlName:string):boolean{
-    let controlForm=this.registerForm.get(controlName)
-    if(controlForm){
-     return controlForm.touched;
     }
-    else{
-     return false
-    }
-   }
-   hasInvalid(controlName:string):boolean{
-    let controlForm=this.registerForm.get(controlName)
-    if(controlForm){
-     return controlForm.invalid;
-    }
-    else{
-     return false
-    }
+
    }
    /**
     *  hasDirty : check if the control has been modified
@@ -76,7 +77,7 @@ export class RegisterComponent {
     hasError(controlName:string,errorName:string,invalid:boolean=true,touched:boolean=true):boolean{
       let controlForm=this.registerForm.get(controlName)
       if(controlForm && (invalid || touched)){
-       return controlForm.hasError(errorName) && (this.hasInvalid(controlName) || this.hasTouched(controlName));
+       return controlForm.hasError(errorName) && (controlForm.invalid || controlForm.touched);
       }
       else if(controlForm && !invalid && !touched){
         return controlForm.hasError(errorName);

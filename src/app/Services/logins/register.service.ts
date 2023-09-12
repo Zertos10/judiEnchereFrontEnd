@@ -1,23 +1,38 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { UserRegister } from 'src/app/Interface/user';
 
 @Injectable({
   providedIn: 'root'
 })
+/**
+ * Service to register a user
+ */
 export class RegisterService {
-
-  constructor(private https:HttpClient) {
-
+  constructor(private  https:HttpClient) {
    }
-    registerUser(user:UserRegister):boolean{
-      throw new Error("Method not implemented.");
+   async registerUser(user:UserRegister,passwordRepeat:string):Promise<string>{
+     return new Promise((resolve,reject)=>{
+      if(this.checkEmail(user.email) && this.checkPassword(user.password,passwordRepeat)){
+      console.log(user)
+      if(this.checkEmail(user.email)){
+        if(!this.checkPassword(user.password,passwordRepeat)){
+          reject('check if the password fields are the same')
+        }
+        this.sendRegister(user).subscribe({
+          next: (res)=>{resolve(res)},
+          error: (err)=>{reject(err)},
+          complete: ()=>{resolve('register success')}
+        })
+      }else{
+        reject('email format invalid')
+      }
     }
-    private checkForm(user:UserRegister):boolean{
-      throw new Error("Method not implemented.");
-    }
+    })
+  }
     /**
-     *  Check if the password is valid
+     *  Check if the password is same than the passwordConfirm field
      * @param password
      * @param passwordConfirm
      * @returns
@@ -34,7 +49,7 @@ export class RegisterService {
         }
     }
     /**
-     *  Check if the email is valid
+     *  Check if the email format is valid
      * @param email
      * @returns
      */
@@ -45,8 +60,12 @@ export class RegisterService {
       }
       return true
     }
-    private sendRegister(user:any):boolean{
-      throw new Error("Method not implemented.");
+    /**
+     *  Send the register request to the server
+     * @param user
+     */
+    private sendRegister(user:UserRegister):Observable<any>{
+      return this.https.post('http://localhost:3000/auth/register',user)
     }
 
 }
