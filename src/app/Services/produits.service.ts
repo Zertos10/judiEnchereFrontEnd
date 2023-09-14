@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Produit } from '../Interface/produit';
+import { Produit } from '../Interfaces/produit';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 

@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { SalleComponent } from './salle/salle.component';
-import { ProduitComponent } from './produit/produit.component';
-import { LoginsComponent } from './logins/logins.component';
-import { RegisterComponent } from './register/register.component';
+import { HomeComponent } from './Components/home/home.component';
+import { SalleComponent } from './Components/salle/salle.component';
+import { ProduitComponent } from './Components/produit/produit.component';
+import { LoginsComponent } from './Components/logins/logins.component';
+import { RegisterComponent } from './Components/register/register.component';
 const routes: Routes = [
   {path:'', redirectTo:'home', pathMatch:'full'},
   {path:'home', component:HomeComponent},

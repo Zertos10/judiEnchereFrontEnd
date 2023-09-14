@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { UserRegister } from 'src/app/Interface/user';
+import { UserRegister } from 'src/app/Interfaces/user';
 import { AppService } from '../app.service';
 
 @Injectable({

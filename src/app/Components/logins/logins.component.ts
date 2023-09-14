@@ -6,8 +6,8 @@ import { CommonModule } from '@angular/common';
 import { FormControl,ReactiveFormsModule,FormGroup, Validators} from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { AuthService } from '../Services/logins/auth/auth.service';
-import { ErrorsLogin } from '../Enum/errors';
+import { AuthService } from '../../Services/logins/auth/auth.service';
+import { ErrorsLogin } from '../../Enums/errors';
 
 @Component({
   selector: 'app-logins',

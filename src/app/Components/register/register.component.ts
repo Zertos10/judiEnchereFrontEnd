@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { RegisterService } from '../Services/logins/register.service';
+import { RegisterService } from '../../Services/logins/register.service';
 
 @Component({
   selector: 'app-register',

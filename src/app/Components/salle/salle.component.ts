@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ProduitsService } from '../Services/produits.service';
-import { SalleService } from '../Services/salle.service';
-import { Salle } from '../Interface/salle';
-import { Produit } from '../Interface/produit';
-import { AppService } from '../Services/app.service';
+import { ProduitsService } from '../../Services/produits.service';
+import { SalleService } from '../../Services/salle.service';
+import { Salle } from '../../Interfaces/salle';
+import { Produit } from '../../Interfaces/produit';
+import { AppService } from '../../Services/app.service';
 
 
 @Component({
