@@ -1,10 +1,31 @@
-<div class="login-page">
-  <div class="form">
-    <form class="login-form"  #createPlayer="ngForm" (ngSubmit)="submitLog(createPlayer.value)" >
-      <input type="text" placeholder="Login" name="login" ngModel/>
-      <input type="password" placeholder="Password" name="passwordLog" ngModel/>
-      <button>login</button>
-      <p class="message">Not registered? <a routerLink="/register">Create an account</a></p>
-    </form>
-  </div>
+<!-- This is the login component. It contains a form with two inputs: email and password. -->
+<form [formGroup]="loginForm" class="login-component" (ngSubmit)="submitLogin()">
+  <mat-form-field color="accent" class="loginEmailInput">
+    <input matInput type="email" placeholder="Login" name="email" ngModel formControlName="email"/>
+    <mat-error *ngIf="loginForm.controls.email.errors?.['required']" id="emailFieldEmptyMatError">
+      Email is required.
+    </mat-error>
+    <mat-error *ngIf="loginForm.controls.email.errors?.['email']" [style.fontSize]="'15px'" id="invalidEmailFieldMatError">
+      Please enter a valid email address.
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field color="accent" class="loginPasswordInput">
+    <input matInput type="{{hide ? 'password' : 'text'}}" placeholder="Password" name="password" ngModel  formControlName="password"/>
+    <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+      <mat-icon>{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+    </button>
+    <!--Password error messages-->
+    <mat-error *ngIf="loginForm.controls.password.errors?.['required']" id="passwordFieldEmptyMatError">
+      Password is required.
+    </mat-error>
+  </mat-form-field>
+  <!-- Submit error messages -->
+   <mat-error *ngIf="errorType == 'INCORRECT'" id="incorrectLoginMatError" class="errorLogin">Incorrect login or password</mat-error>
+   <mat-error *ngIf="errorType == 'EMPTY'" id="emptyFieldsMatError" class="errorLogin">Please fill in all fields</mat-error>
+   <mat-error *ngIf="errorType == 'SERVER_ISSUE'" id="otherError" class="errorLogin"></mat-error>
+  <button  mat-raised-button color="primary" type="submit">Login</button>
+  <p>Not registered? <a routerLink="/register" class="message">Create an account</a></p>
+</form>
+<div *ngIf="isLogged()">
+  <p>You are now connected</p>
 </div>

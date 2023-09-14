@@ -1,11 +1,72 @@
-<div class="login-page">
-    <div class="form">
-        <form class="login-form " #register="ngForm" (ngSubmit)="submitRegi(register.value)">
-            <input type="text" placeholder="name" name="name" ngModel/>
-            <input type="password" placeholder="password" name="passwordRegi" ngModel />
-            <input type="text" placeholder="email address" name="email" ngModel/>
-            <button>create</button>
-            <p class="message">Already registered? <a routerLink="/login">Sign In</a></p>
-        </form>
+<form [formGroup]="registerForm" class="register_form" (ngSubmit)="submitRegister()">
+  <!-- User info -->
+  <div class="form_register_user">
+  <h3>Create an account</h3>
+    <mat-form-field color="accent" id="firstNameField" class="matFormField">
+      <mat-error *ngIf="registerForm.controls.firstName.errors?.['required']">First name is required</mat-error>
+      <mat-label id="label_first_name" class="form_label">First name</mat-label>
+      <input matInput  type="text" name="firstName" formControlName="firstName">
+    </mat-form-field>
+    <mat-form-field color="accent" id="lastNameField" class="matFormField">
+      <mat-error *ngIf="registerForm.controls.lastName.errors?.['required']">Last name is required</mat-error>
+      <mat-label id="label_last_name" class="form_label">Last name</mat-label>
+      <input matInput  type="text" name="lastName" formControlName="lastName">
+    </mat-form-field>
+    <mat-form-field color="accent" id="emailField" class="matFormField">
+      <mat-label id="label_email" class="form_label">Email</mat-label>
+      <mat-error *ngIf="hasError('email','required')">Email address is required</mat-error>
+      <mat-error *ngIf="hasError('email','email')">Invalid format : example@domainName.extension</mat-error>
+      <input matInput  type="email" name="email_address" formControlName="email">
+    </mat-form-field>
+    <!-- Password -->
+    <div formGroupName="passwordField" appFormValidator>
+      <mat-form-field color="accent" id="passwordField" class="matFormField">
+        <mat-label  id="label_password" class="form_label">Password</mat-label>
+        <input matInput type="{{hidePasswordFields.password ? 'password' : 'text'}}" name="password"  formControlName="password">
+        <button mat-icon-button matSuffix (click)="hidePasswordFields.password = !hidePasswordFields.password" (click)="$event.stopPropagation()" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePasswordFields.password">
+          <mat-icon>{{hidePasswordFields.password ? 'visibility' : 'visibility_off'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="hasError('passwordField.password','required')">Password is required</mat-error>
+        <mat-error *ngIf="hasError('passwordField.password','minlength')">Must have minimum 8 character</mat-error>
+
+        <mat-hint id="hint_password"> Minimum 8 characters  </mat-hint>
+
+      </mat-form-field>
+      <mat-form-field color="accent" id="confirmPasswordField" class="matFormField">
+        <mat-label id="label_repeat_password" class="form_label">Confirm password</mat-label>
+        <input matInput type="{{hidePasswordFields.passwordConfirm ? 'password' : 'text'}}" name="passwordConfirm" formControlName="passwordConfirm">
+        <button mat-icon-button matSuffix (click)="hidePasswordFields.passwordConfirm = !hidePasswordFields.passwordConfirm" (click)="$event.stopPropagation()" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePasswordFields.passwordConfirm">
+          <mat-icon>{{hidePasswordFields.passwordConfirm ? 'visibility' : 'visibility_off'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="hasError('passwordField.passwordConfirm','required')">Password is required</mat-error>
+      </mat-form-field>
+      <mat-error *ngIf="hasError('passwordField','passwordsDontMatchs')">Both fields must contain the same characters
+
+      </mat-error>
+
     </div>
-</div>
+  </div>
+  <!--Delivery address -->
+  <h2 id="titleDeliveryAddress">Delivery address (optional)</h2>
+  <div class="form_register_address" formGroupName="deliveryAddress">
+    <mat-form-field>
+      <mat-label>Street</mat-label>
+      <input matInput type="text" placeholder="Street" formControlName="street" >
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>City</mat-label>
+      <input matInput type="text" placeholder="City" formControlName="city">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Zip code</mat-label>
+      <input matInput type="number" placeholder="Zip code" formControlName="zipCode">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Country</mat-label>
+      <input matInput placeholder="Country" formControlName="country">
+    </mat-form-field>
+    <mat-checkbox class="form_register_checkbox" formControlName="termsAndConditions" color="primary">I accept the terms and conditions</mat-checkbox>
+    <mat-error *ngIf="hasError('termsAndConditions','requiredTrue')">You must accept the terms and conditions</mat-error>
+  </div>
+  <button type="submit" color="primary" mat-raised-button (click)="$event.stopPropagation()">Submit</button>
+</form>

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -23,5 +23,8 @@ export class AppService {
         }
       })
     }
+  }
+  handleError(error:HttpErrorResponse){
+    return error
   }
 }
