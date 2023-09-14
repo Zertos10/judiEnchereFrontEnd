@@ -5,7 +5,6 @@ import { SalleComponent } from './salle/salle.component';
 import { ProduitComponent } from './produit/produit.component';
 import { LoginsComponent } from './logins/logins.component';
 import { RegisterComponent } from './register/register.component';
-
 const routes: Routes = [
   {path:'', redirectTo:'home', pathMatch:'full'},
   {path:'home', component:HomeComponent},

@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { RegisterService } from '../Services/logins/register.service';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/compiler';
 
 @Component({
   selector: 'app-register',
@@ -52,7 +51,6 @@ export class RegisterComponent {
         termsAndCondition : this.registerForm.controls.deliveryAddress.controls.termsAndConditions.value ?? false
       },this.registerForm.controls.passwordField.value.passwordConfirm ?? '')
       .then((res:string)=>{
-        
         console.log(res)
       }).catch((err:string)=>{  console.error(err)})
 
@@ -74,17 +72,17 @@ export class RegisterComponent {
     }
    }
 
-    hasError(controlName:string,errorName:string,invalid:boolean=true,touched:boolean=true):boolean{
-      let controlForm=this.registerForm.get(controlName)
-      if(controlForm && (invalid || touched)){
-       return controlForm.hasError(errorName) && (controlForm.invalid || controlForm.touched);
-      }
-      else if(controlForm && !invalid && !touched){
-        return controlForm.hasError(errorName);
-      }
-      else{
-       return false
-      }
-     }
+  hasError(controlName:string,errorName:string,invalid:boolean=true,touched:boolean=true):boolean{
+    let controlForm=this.registerForm.get(controlName)
+    if(controlForm && (invalid || touched)){
+      return controlForm.hasError(errorName) && (controlForm.invalid || controlForm.touched);
+    }
+    else if(controlForm && !invalid && !touched){
+      return controlForm.hasError(errorName);
+    }
+    else{
+      return false
+    }
+  }
 
 }

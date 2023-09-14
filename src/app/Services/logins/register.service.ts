@@ -2,15 +2,21 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UserRegister } from 'src/app/Interface/user';
+import { AppService } from '../app.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
+
 })
 /**
  * Service to register a user
  */
 export class RegisterService {
-  constructor(private  https:HttpClient) {
+  url = ""
+  constructor(private https:HttpClient,private app:AppService) {
+    this.https.get('assets/config.json').subscribe((res:any)=>{
+      this.url = res.judienchereUrl
+    })
    }
    async registerUser(user:UserRegister,passwordRepeat:string):Promise<string>{
      return new Promise((resolve,reject)=>{
@@ -65,7 +71,13 @@ export class RegisterService {
      * @param user
      */
     private sendRegister(user:UserRegister):Observable<any>{
-      return this.https.post('http://localhost:3000/auth/register',user)
+      console.log(user)
+      return this.https.post(this.url+'/users/',{
+        email: user.email,
+        password: user.password,
+        firstName: user.firstName,
+        lastName: user.lastName,
+      })
     }
 
 }

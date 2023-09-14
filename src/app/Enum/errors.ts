@@ -1,0 +1,3 @@
+export enum ErrorsLogin {
+  EMPTY ="EMPTY",INCORRECT = "INCORRECT",SERVER_ISSUE = "SERVER_ISSUE",OTHER="OTHER",OK="OK"
+}

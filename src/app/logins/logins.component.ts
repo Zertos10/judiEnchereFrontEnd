@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
 import {MatInputModule} from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { FormControl,ReactiveFormsModule,FormGroup, Validators} from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { LoginsService } from '../Services/logins/logins.service';
+import { AuthService } from '../Services/logins/auth/auth.service';
+import { ErrorsLogin } from '../Enum/errors';
 
 @Component({
   selector: 'app-logins',
@@ -15,6 +15,7 @@ import { LoginsService } from '../Services/logins/logins.service';
   styleUrls: ['./logins.component.css'],
   standalone:true,
   imports: [
+    RouterModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule,
@@ -30,60 +31,45 @@ import { LoginsService } from '../Services/logins/logins.service';
  * @param {Router} router - the router
  * @param {LoginsService} loginService - the login service
  */
-export class LoginsComponent {
+export class LoginsComponent implements OnInit{
   hide =true
   error = {
     empty : false,
-    incorrect : false
+    incorrect : false,
+    other : false
   }
+  errorType:ErrorsLogin = ErrorsLogin.OK
 
-  constructor(private _http: HttpClient, private router: Router,private loginService:LoginsService) { }
+  constructor(private router: Router,private authService:AuthService) { }
+
   loginForm = new FormGroup({
     email: new FormControl('',[Validators.required,Validators.email,Validators.nullValidator]),
     password: new FormControl('',[Validators.required,Validators.nullValidator])
   });
-
-
-
-  // submitLog(data: any){
-  //   let obj = {
-  //     username: data.login,
-  //     password: data.passwordLog
-  //   }
-  //   this._http.post('http://localhost:3000/auth/login',obj).subscribe((res:any)=>{
-  //     if(res.access_token){
-  //       console.log(res);
-  //       localStorage.setItem('token',res.access_token);
-  //       localStorage.setItem('refreshtoken',res.refresh_token);
-  //       this.router.navigate(['/home']);
-  //     }
-
-  //   });
-  //  console.log(data);
-  // }
-
-  /**
-   * submitLogin : check if the form is valid and if the fields are not empty
-   * if the form is valid, send the data to the loginService
-   * if the form is not valid, check if the fields are empty and display an error message
-   */
+  isLogged(){
+    return this.authService.isLoggedIn
+  }
+  ngOnInit(): void {
+  }
   submitLogin(){
     if(this.loginForm.valid){
-      console.log("valid")
-      this.error = {
-        empty : false,
-        incorrect : false
-      }
+      this.authService.login(this.loginForm.controls.email.value ?? '',this.loginForm.controls.password.value ?? '')
+      .subscribe((res:any)=>{
+        if(res == "success"){
+          this.errorType = ErrorsLogin.OK
+        }
+        else if(res == "incorrect"){
+          this.errorType = ErrorsLogin.INCORRECT
+        }
+        else{
+          this.errorType = ErrorsLogin.OTHER
+        }
+      })
     }
     else{
-      console.log("invalid")
       const controls = this.loginForm.controls
       if((controls.email.value == "" || controls.email.value == null) || (controls.password.value == "" || controls.password.value == null)){
-        console.log("empty")
-        this.error = {
-          empty : true,
-          incorrect : false
-        }
+        this.errorType = ErrorsLogin.EMPTY
       }
     }
 

@@ -20,9 +20,12 @@
     </mat-error>
   </mat-form-field>
   <!-- Submit error messages -->
-   <mat-error *ngIf="error.incorrect && !error.empty" id="incorrectLoginMatError">Incorrect login or password</mat-error>
-   <mat-error *ngIf="error.empty && !error.incorrect" id="emptyFieldsMatError">Please fill in all fields</mat-error>
+   <mat-error *ngIf="errorType == 'INCORRECT'" id="incorrectLoginMatError" class="errorLogin">Incorrect login or password</mat-error>
+   <mat-error *ngIf="errorType == 'EMPTY'" id="emptyFieldsMatError" class="errorLogin">Please fill in all fields</mat-error>
+   <mat-error *ngIf="errorType == 'SERVER_ISSUE'" id="otherError" class="errorLogin"></mat-error>
   <button  mat-raised-button color="primary" type="submit">Login</button>
-
+  <p>Not registered? <a routerLink="/register" class="message">Create an account</a></p>
 </form>
-<p class="message">Not registered? <a routerLink="/register">Create an account</a></p>
+<div *ngIf="isLogged()">
+  <p>You are now connected</p>
+</div>
