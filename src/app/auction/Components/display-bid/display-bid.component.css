@@ -1,0 +1,14 @@
+.displayBid_container{
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  text-align: justify;
+  align-items: center;
+  padding: 15px;
+  border-radius: 24px;
+  justify-content:center;
+
+}
+.displayBid_bid{
+  font-size: 35px;
+}

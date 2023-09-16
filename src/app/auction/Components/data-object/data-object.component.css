@@ -1,0 +1,30 @@
+.dataObject{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.dataNameObject{
+  text-align: center;
+}
+.dataPriceInitObject{
+  margin-right: 70px;
+}
+.dataDisplay{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+.dataShortDescObject{
+  height: 100px;
+  overflow-y: scroll;
+}
+.dataMoreObject{
+  place-self: center;
+}
+.mat-flat-button{
+  border-radius: 24px;
+
+}

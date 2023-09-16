@@ -2,7 +2,14 @@
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 @use '@angular/material' as mat;
+@use './app/auction/Components/timer/timer-theme' as timer;
+@use './app/auction/Components/bid-history-item/bidHistoryItem-theme' as bidHistoryItem;
+@use './app/auction/Components/auction/auction-theme' as auction;
+@use './app/auction/Components/bid/bid-theme' as bid;
+@use './app/auction/Components/data-object/dataObject-theme' as dataObject;
+@use './app/auction/Components/display-bid/displayBid-theme' as displayBid;
 @import 'palettes';
+
 // Plus imports for other components in your app.
 
 // Include the common styles for Angular Material. We include this here so that you only
@@ -14,24 +21,45 @@
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue. Available color palettes: https://material.io/design/color/
 
-$justEnchereFrontEnd-primary: mat.define-palette($md-mprimary);
-$justEnchereFrontEnd-accent: mat.define-palette($md-mprimary, A200, A100, A400);
+$justEnchereFrontEnd_primary: mat.define-palette($md-mprimary,500);
+$justEnchereFrontEnd_accent: mat.define-palette($md-mprimary, A200, A100, A400);
+$justEnchereFrontEnd_secondary : mat.define-palette($md-msecondary,500);
+$justEnchereFrontEnd_secondary-accent : mat.define-palette($md-msecondary, A200, A100, A400);
+
 
 // The warn palette is optional (defaults to red).
-$justEnchereFrontEnd-warn: mat.define-palette(mat.$red-palette);
+$justEnchereFrontEnd_warn: mat.define-palette(mat.$red-palette);
 
 // Create the theme object. A theme consists of configurations for individual
 // theming systems such as "color" or "typography".
-$justEnchereFrontEnd-theme: mat.define-light-theme((
+$justEnchereFrontEnd_theme: mat.define-light-theme((
   color: (
-    primary: $justEnchereFrontEnd-primary,
-    accent: $justEnchereFrontEnd-accent,
-    warn: $justEnchereFrontEnd-warn,
+    primary: $justEnchereFrontEnd_primary,
+    accent: $justEnchereFrontEnd_accent,
+    warn: $justEnchereFrontEnd_warn,
+    secondary: $justEnchereFrontEnd_secondary,
+    secondary-accent: $justEnchereFrontEnd_secondary-accent
+
   )
 ));
+// $justEnchereFrontEnd-theme : mat.define-dark-theme((
+//   color:(
+//     primary: $justEnchereFrontEnd_primary,
+//     accent: $justEnchereFrontEnd_accent,
+//     warn: $justEnchereFrontEnd_warn,
+//   )
+// ));
 
 // Include theme styles for core and each component used in your app.
 // Alternatively, you can import and @include the theme mixins for each component
 // that you are using.
-@include mat.all-component-themes($justEnchereFrontEnd-theme);
+@include mat.all-component-themes($justEnchereFrontEnd_theme);
+@include timer.theme($justEnchereFrontEnd_theme);
+@include bidHistoryItem.theme($justEnchereFrontEnd_theme);
+@include auction.theme($justEnchereFrontEnd_theme);
+@include bid.theme($justEnchereFrontEnd_theme);
+@include dataObject.theme($justEnchereFrontEnd_theme);
+@include displayBid.theme($justEnchereFrontEnd_theme);
+
+
 

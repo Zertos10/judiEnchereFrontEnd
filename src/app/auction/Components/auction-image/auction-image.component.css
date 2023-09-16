@@ -1,0 +1,45 @@
+.auction_image_mainImage #img_object{
+  height: 300px;
+}
+#img_object{
+  width: 300px;
+  border: 1px solid black;
+}
+#supp_img_object{
+  width: 100px;
+  height: 100px;
+  padding: 5px;
+}
+#supp_img_object:first-child{
+  border-bottom-left-radius: 24px;
+  border-top-left-radius: 24px;
+}
+#supp_img_object:last-child{
+  border-bottom-right-radius: 24px;
+  border-top-right-radius: 24px;
+}
+#supp_img_object:hover{
+  cursor: pointer;
+}
+.auction_image_mainImage{
+  width: 100%;
+  text-align: center;
+}
+.auction_image_otherImages{
+  margin-top: 15px;
+  max-width: 100%;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: white;
+  border-radius: 24px;
+}
+
+.auction_image_container{
+  padding: 15px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

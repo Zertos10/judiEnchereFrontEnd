@@ -1,0 +1,26 @@
+.bidForm_input{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 10px;
+}
+.bid_input{
+  width: 100%;
+}
+
+.bid_input{
+  align-items: center;
+  .mdc-text-field--filled:not(.mdc-text-field--disabled){
+    width: 90%;
+    height: 75%;
+    border-radius: 24px;
+    padding: 10px;
+  }
+}
+#bid_submit{
+  width: 50%;
+  border-radius: 24px;
+  margin: 10px;
+}
+
