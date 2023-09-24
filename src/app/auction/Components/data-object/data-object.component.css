@@ -18,8 +18,7 @@
   justify-content: space-evenly;
 }
 .dataShortDescObject{
-  height: 100px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 .dataMoreObject{
   place-self: center;

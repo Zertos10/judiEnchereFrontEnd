@@ -1,19 +1,19 @@
 <div class="dataObject">
   <div class="dataNameObject">
-    <p>Object name</p>
+    <h1>{{product.name}}</h1>
   </div>
   <div class="dataCategoryObject dataDisplay">
     <p>Category</p>
-    <p>Category name</p>
+    <p>{{product.type}}</p>
   </div>
   <div class="dataPriceInitObject dataDisplay">
-    <p>Init price</p>
-    <p>Price</p>
+    <p>Initial price</p>
+    <p>{{product.prixInital}}€</p>
   </div>
   <div class="dataShortDescObject">
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur tempus tortor non egestas aliquam. Pellentesque gravida laoreet magna, ut iaculis urna ultricies quis. Suspendisse bibendum tincidunt ullamcorper. Mauris sit amet lacus eget magna luctus egestas. Phasellus dapibus pretium purus, id vestibulum orci ultrices a. Maecenas egestas porta velit at malesuada. Pellentesque id ligula libero. Sed molestie arcu id maximus varius.    </p>
+    <p>{{product.desc}}</p>
   </div>
   <div class="dataMoreObject">
-    <button mat-flat-button color="accent">Learn more</button>
+    <button mat-flat-button color="accent" (click)="learnMore">Learn more</button>
   </div>
 </div>

@@ -7,6 +7,8 @@ import { DataObjectComponent } from './Components/data-object/data-object.compon
 import { DisplayBidComponent } from './Components/display-bid/display-bid.component';
 import { TimerComponent } from './Components/timer/timer.component';
 import { AuctionComponent } from './Components/auction/auction.component';
+import { NgScrollbarModule } from 'ngx-scrollbar';
+import { httpAuctionInterceptor } from './Interceptor';
 
 
 
@@ -20,8 +22,9 @@ import { AuctionComponent } from './Components/auction/auction.component';
     DataObjectComponent,
     AuctionImageComponent,
     DisplayBidComponent,
+    NgScrollbarModule
   ],
-  providers: [],
+  providers: [httpAuctionInterceptor],
   bootstrap: [AuctionComponent],
   exports: [AuctionComponent],
 })

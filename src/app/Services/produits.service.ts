@@ -20,7 +20,7 @@ export class ProduitsService {
   getProduits() : Promise<Produit[]>
   {
     return new Promise<Produit[]>((resolve, reject) => {
-      this._http.get('http://172.16.8.17:3000/objets').subscribe((res:any)=>{
+      this._http.get('http://127.0.0.1:3000/objets').subscribe((res:any)=>{
         this.res = res;
         resolve(res)
       });

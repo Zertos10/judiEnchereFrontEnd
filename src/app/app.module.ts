@@ -20,10 +20,9 @@ import { FormValidatorDirective } from './Directives/form-validator/form-validat
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { AuthInterceptor } from './Interceptor/auth.interceptor';
-import { AuctionComponent } from './auction/Components/auction/auction.component';
 import { AuctionModule } from './auction/auction.module';
 
-const config: SocketIoConfig = { url: 'http://172.16.8.17:3000', options: {
+const config: SocketIoConfig = { url: 'http://127.0.0.1:3000', options: {
   extraHeaders :{
     "Authorization" : "Bearer :" + (localStorage.getItem("token") || "null")
   }

@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Socket } from 'ngx-socket-io';
 import { Produit } from '../Interfaces/produit';
-import { EndAuction } from '../Interfaces/salle';
 import { Subject } from 'rxjs';
 
 @Injectable({
