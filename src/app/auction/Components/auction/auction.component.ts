@@ -8,15 +8,17 @@ import { HistoryShortBid } from '../../Interface/history';
   selector: 'app-auction',
   templateUrl: './auction.component.html',
   styleUrls: ['./auction.component.css'],
+
 })
 export class AuctionComponent implements OnInit{
   connected:boolean = false;
   salle : Salle = {
     idSalle:0,
     timeLeft:0,
-    price:15,
+    price:0,
     product:{} as Produit
   };
+  currentBid:number = 0;
   timer =0;
   lastWinner:string = "";
   historyBid:HistoryShortBid[] = [];
@@ -26,7 +28,6 @@ export class AuctionComponent implements OnInit{
     this.connectComponent();
   }
   sendBid(value:number){
-    console.log("sendBid : "+value)
     this.auctionService.addBid(value)
   };
 
@@ -62,7 +63,15 @@ export class AuctionComponent implements OnInit{
    * @param data
    */
   getProduct(data:Produit){
+    this.currentBid = 0;
+    this.salle.price = 0;
     this.salle.product = data;
+    if(this.currentBid == 0){
+    this.salle.price = Number(data.prixInital)
+    }
+    else{
+      this.salle.price = this.currentBid
+    }
   }
   /**
    *  Affiche le gagnant de l'enchere
@@ -76,14 +85,17 @@ export class AuctionComponent implements OnInit{
    * @param data
    */
   endAuction(data:boolean){
-
+    if(data == true){
+      this.timer =0;
+    }
   }
   /**
    *  Affiche le nouveau prix de l'enchere
    * @param data
    */
-  updateBid(data:any){
-    return 2
+  updateBid(data:number){
+    this.currentBid = data
+    this.salle.price = data
   }
 
   getTimer(timer:number){

@@ -3,7 +3,7 @@ import { Produit } from "./produit";
 export interface Salle {
     idSalle: Number;
     timeLeft: Number,
-    price : Number,
+    price : number,
     product : Produit,
 
 }

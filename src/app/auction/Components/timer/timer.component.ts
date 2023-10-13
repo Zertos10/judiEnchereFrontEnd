@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
-import { tr } from 'date-fns/locale';
 import * as dayjs from 'dayjs';
 import * as duration from 'dayjs/plugin/duration';
 
@@ -19,15 +18,14 @@ export class TimerComponent implements OnChanges  {
   formatTimeLeft: string = ""
   switch:boolean = true;
   @Input()
-  timeLeft:number = 0;
+  timeLeft:number = -1;
   constructor() {
     dayjs.extend(duration)
 
   }
   ngOnChanges(changes: SimpleChanges): void {
     this.formatTimeLeft=this.timeLeftConvert();
-    if((changes['timeLeft'].currentValue <= this.almostEndTimer) && this.almostEndTimer > 0 ){
-      console.log(this.switch)
+    if((changes['timeLeft'].currentValue <= this.almostEndTimer && this.timeLeft >0)){
        this.almostEnd()
     }
 
@@ -37,6 +35,7 @@ export class TimerComponent implements OnChanges  {
    * @returns
    */
   timeLeftConvert(): string {
+    if(this.timeLeft == 0){ return "00:00:00"}
     return dayjs.duration(this.timeLeft, 'seconds').format('HH:mm:ss')
   }
   /**

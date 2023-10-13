@@ -15,10 +15,8 @@ export class DataObjectComponent implements OnChanges{
 
   constructor() { }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes)
   }
   learnMore(){
-    console.log(this.product)
   }
 
 

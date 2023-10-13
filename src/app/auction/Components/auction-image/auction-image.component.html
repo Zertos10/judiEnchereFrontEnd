@@ -3,10 +3,7 @@
     <img src="{{src}}" alt="" id="img_object" mat-elevation-z6
     onerror="this.src='../../../../assets/img/notImageFound.png'">
   </div>
-  <div class="auction_image_otherImages mat-elevation-z6">
-    <img src="./assets/img/home.jpg" alt="" id="supp_img_object" onerror="this.src='../../../../assets/img/notImageFound.png'">
-    <img src="./assets/img/home.jpg" alt="" id="supp_img_object" onerror="this.src='../../../../assets/img/notImageFound.png'">
-    <img src="./assets/img/home.jpg" alt="" id="supp_img_object" onerror="this.src='../../../../assets/img/notImageFound.png'">
-    <img src="./assets/img/test.png" alt="" id="supp_img_object" onerror="this.src='../../../../assets/img/notImageFound.png'">
+  <div class="auction_image_otherImages mat-elevation-z6" *ngFor="let image of defaultImage">
+    <img src="{{image}}" alt="" id="supp_img_object" onerror="this.src='../../../../assets/img/notImageFound.png'">
   </div>
 </div>

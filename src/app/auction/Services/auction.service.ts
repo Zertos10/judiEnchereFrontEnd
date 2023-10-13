@@ -61,9 +61,17 @@ export class AuctionService {
     console.log(winner)
     this.eventCallback.next({event:'getWinner', data:winner})
   }
-   sendProduct(product:Produit){
+   sendProduct(product:any){
     console.log(product)
-    this.eventCallback.next({event:'getProduct', data:product})
+    const convertProduct:Produit ={
+      name : product.name,
+      desc : product.description,
+      idProduit: product.idProduit,
+      image : product.image,
+      prixInital : product.startingPrice,
+      type : product.type
+    }
+    this.eventCallback.next({event:'getProduct', data:convertProduct})
   }
   addBid(amount:number){
     this.socket.emit('addBid', {amount : amount})

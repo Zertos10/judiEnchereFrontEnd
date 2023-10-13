@@ -2,7 +2,7 @@
   <app-auction-image src="{{salle.product.image}}" onerror="this.src='./../../../../assets/img/notImageFound.png'" class="auction_image_container auction_child_container mat-elevation-z4"></app-auction-image>
   <div class="data_container ">
     <app-data-object  class="data_object_container" [product]="salle.product"></app-data-object>
-    <app-bid (sendNewBidEvent)="sendBid($event)" class="input_bid_container auction_child_container mat-elevation-z4"/>
+    <app-bid (sendNewBidEvent)="sendBid($event)" [currentBid]="salle.price" class="input_bid_container auction_child_container mat-elevation-z4"/>
   </div>
   <div class="time_history_container">
     <div class="time_container">
@@ -13,7 +13,6 @@
     <div class="history_container mat-elevation-z4 auction_child_container" *ngFor="let item of historyBid">
        <app-bid-history-item  [bidHistory]="item"></app-bid-history-item>
     </div>
-    <div class="emptyHistory" *ngIf="historyBid.length === 0">Pas d'historique</div>
     </ng-scrollbar>
   </div>
 </div>

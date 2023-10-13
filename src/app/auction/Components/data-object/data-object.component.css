@@ -9,9 +9,7 @@
 .dataNameObject{
   text-align: center;
 }
-.dataPriceInitObject{
-  margin-right: 70px;
-}
+
 .dataDisplay{
   display: flex;
   flex-direction: row;

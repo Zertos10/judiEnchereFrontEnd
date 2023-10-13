@@ -1,19 +1,19 @@
 <div class="dataObject">
   <div class="dataNameObject">
-    <h1>{{product.name}}</h1>
+    <h1>{{product.name == undefined ? "Test" : product.name}}</h1>
   </div>
   <div class="dataCategoryObject dataDisplay">
     <p>Category</p>
-    <p>{{product.type}}</p>
+    <p>{{product.type == undefined ? "Test" : product.type}}</p>
   </div>
   <div class="dataPriceInitObject dataDisplay">
     <p>Initial price</p>
-    <p>{{product.prixInital}}€</p>
+    <p>{{product.prixInital == undefined ? "0.00€" : product.prixInital}}</p>
   </div>
   <div class="dataShortDescObject">
-    <p>{{product.desc}}</p>
+    <p>{{product.desc == undefined ? "Description de Test": product.desc}}</p>
   </div>
-  <div class="dataMoreObject">
+  <div class="dataMoreObject mat-elevation-z2" >
     <button mat-flat-button color="accent" (click)="learnMore">Learn more</button>
   </div>
 </div>
