@@ -2,14 +2,15 @@
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 @use '@angular/material' as mat;
+
 @use './app/auction/Components/timer/timer-theme' as timer;
 @use './app/auction/Components/bid-history-item/bidHistoryItem-theme' as bidHistoryItem;
 @use './app/auction/Components/auction/auction-theme' as auction;
 @use './app/auction/Components/bid/bid-theme' as bid;
 @use './app/auction/Components/data-object/dataObject-theme' as dataObject;
 @use './app/auction/Components/display-bid/displayBid-theme' as displayBid;
+@use './app/auction/Components/notification/notification-themes' as notification;
 @import 'palettes';
-
 // Plus imports for other components in your app.
 
 // Include the common styles for Angular Material. We include this here so that you only
@@ -60,6 +61,7 @@ $justEnchereFrontEnd_theme: mat.define-light-theme((
 @include bid.theme($justEnchereFrontEnd_theme);
 @include dataObject.theme($justEnchereFrontEnd_theme);
 @include displayBid.theme($justEnchereFrontEnd_theme);
+@include notification.theme($justEnchereFrontEnd_theme);
 
 
 

@@ -1,8 +1,11 @@
-import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Renderer2, ViewChild, ViewContainerRef } from '@angular/core';
 import { AuctionService } from '../../Services/auction.service';
 import { Salle } from 'src/app/Interfaces/salle';
 import { Produit } from 'src/app/Interfaces/produit';
 import { HistoryShortBid } from '../../Interface/history';
+import { NotificationComponent } from '../notification/notification.component';
+import { animate, style, transition, trigger } from '@angular/animations';
+import { NotificationType } from '../../Enums/notification-type';
 
 @Component({
   selector: 'app-auction',
@@ -20,9 +23,8 @@ export class AuctionComponent implements OnInit{
   };
   currentBid:number = 0;
   timer =0;
-  lastWinner:string = "";
   historyBid:HistoryShortBid[] = [];
-  constructor(private auctionService:AuctionService) {}
+  constructor(private auctionService:AuctionService,private renderer:Renderer2) {}
   ngOnInit(): void {
     this.callback();
     this.connectComponent();
@@ -78,7 +80,6 @@ export class AuctionComponent implements OnInit{
    * @param data
    */
   getWinner(data:any){
-
   }
   /**
    *  Affiche la fin de l'enchere
@@ -86,9 +87,30 @@ export class AuctionComponent implements OnInit{
    */
   endAuction(data:boolean){
     if(data == true){
+      this.createNotification(NotificationType.INFORMATION,"Fin de l'enchère",
+      "L'enchère est terminé,"+this.salle.product.name+" a été vendu pour "+this.salle.price+"€")
       this.timer =0;
     }
   }
+  @ViewChild('auctionContainer',{read:ViewContainerRef}) auctionContainer!: ViewContainerRef;
+  /**
+   * Crée une notification
+   */
+  createNotification(type:NotificationType = NotificationType.SUCCESS,title:string="Test",message:string="test"){
+    const componentRef = this.auctionContainer.createComponent(NotificationComponent);
+    componentRef.instance.typeNotification = type;
+    componentRef.instance.data = {
+      message :message,
+      title:title
+    };
+    this.renderer.setStyle(componentRef.location.nativeElement,'position','absolute')
+
+    this.renderer.addClass(componentRef.location.nativeElement,'notification_container')
+    console.log(componentRef.instance.data);
+    setTimeout(() => {
+      componentRef.destroy();
+    },7000)
+    };
   /**
    *  Affiche le nouveau prix de l'enchere
    * @param data
@@ -96,6 +118,7 @@ export class AuctionComponent implements OnInit{
   updateBid(data:number){
     this.currentBid = data
     this.salle.price = data
+    this.createNotification(NotificationType.SUCCESS,"Offre ajouter","Votre offre a été ajouté avec succès")
   }
 
   getTimer(timer:number){
