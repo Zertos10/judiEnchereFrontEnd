@@ -32,7 +32,7 @@ export class AuctionService {
   registerListeners(){
     this.socket.on('connect',this.connect.bind(this))
     this.socket.on('disconnect',this.disconnect.bind(this))
-    this.socket.on('newBid',this.sendNewBid.bind(this))
+    this.socket.on('getBid',this.sendNewBid.bind(this))
     this.socket.on('timeLeft',this.sendTimeLeft.bind(this))
     this.socket.on('endOfAuction',this.sendEndOfAuction.bind(this))
     this.socket.on('getWinner',this.sendWinner.bind(this))

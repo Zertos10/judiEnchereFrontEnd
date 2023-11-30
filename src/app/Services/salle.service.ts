@@ -33,6 +33,7 @@ export class SalleService {
     this.socket.on('endOfAuction',this.sendEndOfAuction.bind(this))
     this.socket.on('getWinner',this.sendWinner.bind(this))
     this.socket.on('getProduct',this.sendProduct.bind(this))
+    this.socket.on('getNofication',this.sendNotification.bind(this))
   }
   // Renvoie que la salle est connecter
   private sendJoinRoom(){
@@ -70,6 +71,9 @@ export class SalleService {
   // Renvoie le nouveau prix de l'enchere
   sendNewBid(amount:number){
     this.eventCallback.next({event:'newBid', data:amount})
+  }
+  sendNotification(data:any){
+    this.eventCallback.next({event:'getNotification', data:data})
   }
 
 

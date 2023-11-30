@@ -30,6 +30,7 @@ export class AuctionComponent implements OnInit{
     this.connectComponent();
   }
   sendBid(value:number){
+    console.log('sendBid : '+value)
     this.auctionService.addBid(value)
   };
 
@@ -43,6 +44,7 @@ export class AuctionComponent implements OnInit{
       data.event == 'getProduct' ? this.getProduct(data.data) : null;
       data.event == 'disconnect' ? this.isDisconnected() : null;
       data.event == 'timeLeft' ? this.getTimer(data.data) : null;
+      data.event == 'getNotification' ? this.createNotification(data.data.type,data.data.title,data.data.message) : null;
     })
   }
   private connectComponent(){
@@ -80,6 +82,7 @@ export class AuctionComponent implements OnInit{
    * @param data
    */
   getWinner(data:any){
+    
   }
   /**
    *  Affiche la fin de l'enchere
@@ -87,8 +90,6 @@ export class AuctionComponent implements OnInit{
    */
   endAuction(data:boolean){
     if(data == true){
-      this.createNotification(NotificationType.INFORMATION,"Fin de l'enchère",
-      "L'enchère est terminé,"+this.salle.product.name+" a été vendu pour "+this.salle.price+"€")
       this.timer =0;
     }
   }
