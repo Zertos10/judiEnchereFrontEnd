@@ -1,0 +1,21 @@
+.notificationContainer{
+  width: 360px;
+  margin: 10px;
+  border-radius: 20px;
+}
+.notificationTitle{
+  width: 100%;
+  font-size: "36px";
+  font-family: Inter;
+  text-align: center;
+  font-weight: 400;
+  line-height: normal;
+}
+.notificationContent{
+text-align: center;
+font-family: Inter;
+font-size: 24px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}

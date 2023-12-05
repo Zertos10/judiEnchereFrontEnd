@@ -1,0 +1,4 @@
+<div @enterTrigger [ngClass]="getContainerColor()" class="notificationContainer mat-elevation-z8" #notificationContainer>
+  <h1 [ngClass]="getTitleColor()" class="notificationTitle">{{data.title}}</h1>
+  <p class="notificationContent">{{data.message}}</p>
+</div>

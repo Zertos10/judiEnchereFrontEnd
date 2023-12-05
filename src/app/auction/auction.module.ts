@@ -9,6 +9,7 @@ import { TimerComponent } from './Components/timer/timer.component';
 import { AuctionComponent } from './Components/auction/auction.component';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { httpAuctionInterceptor } from './Interceptor';
+import { NotificationComponent } from './Components/notification/notification.component';
 
 
 
@@ -17,6 +18,7 @@ import { httpAuctionInterceptor } from './Interceptor';
   imports: [
     CommonModule,
     TimerComponent,
+    NotificationComponent,
     BidHistoryItemComponent,
     BidComponent,
     DataObjectComponent,
@@ -24,7 +26,7 @@ import { httpAuctionInterceptor } from './Interceptor';
     DisplayBidComponent,
     NgScrollbarModule
   ],
-  providers: [httpAuctionInterceptor],
+  providers: [httpAuctionInterceptor,NotificationComponent],
   bootstrap: [AuctionComponent],
   exports: [AuctionComponent],
 })
