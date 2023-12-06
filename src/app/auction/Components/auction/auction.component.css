@@ -1,45 +1,61 @@
 .auction_container{
   margin: 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-direction: row;
+  /* grid-template-columns: repeat(3, 1fr);
   grid-gap: 10px;
-  grid-auto-rows: minmax(100px, auto);
-  height: 50%;
+  grid-auto-rows: minmax(100px, auto); */
+  /* height: 50%; */
   justify-items: center;
   border-radius: 24px;
+  flex-wrap: wrap;
+  max-height: 15%;
+
+}
+.auction_child_container{
+  max-width: fit-content;
 }
 .auction_image_container{
-  width: 95%;
   margin: 10px;
-  height: 95%;
+  flex-grow: 2;
 }
 
 .data_container{
-  width: 100%;
-  height: 100%;
+  /* width: 100%;
+  height: 100%; */
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: space-evenly;
+  flex-grow:1;
+}
+.data_object_container{
+  padding: 10px;
 }
 .time_history_container{
   display: flex;
   flex-direction: column;
 
 }
+.input_bid_container{
+  max-width: 100%;
+  margin: 10px;
+}
 .time_container{
-  width: 100%;
+  max-width: 100%;
+  height: auto;
   margin-left: auto;
   height: max-content;
   text-align: end;
   display: flex;
   justify-content: space-between;
+  flex-grow: 2;
 }
 .time_history_container{
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  width: 100%;
+  max-width: 100%;
   padding: 10px;
 }
 .history_container{
@@ -47,8 +63,8 @@
   flex-direction: column;
   justify-content: flex-start;
   margin-top: 25px;
-  width: 100%;
-  height: 75%;
+  max-width: 100%;
+  height: auto;
 }
 .notification_container {
   position: absolute;

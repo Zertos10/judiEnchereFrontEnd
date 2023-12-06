@@ -1,8 +1,9 @@
 .auction_image_mainImage #img_object{
-  height: 300px;
+  /* height: 300px; */
 }
 #img_object{
-  width: 300px;
+  max-width: 300px;
+  height: auto;
   border: 1px solid black;
 }
 #supp_img_object{

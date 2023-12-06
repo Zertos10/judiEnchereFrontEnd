@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   margin: 10px;
+  z-index: 0;
 }
 .bidForm_blur{
   filter: blur(7px);
@@ -12,10 +13,9 @@
   width: 100%;
 }
 .text-overlay {
-  position: absolute;
-  top: 50%;
+  /* top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); */
   font-size: x-large;
   text-align: center;
   z-index: 1;

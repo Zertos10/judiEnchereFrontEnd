@@ -6,6 +6,7 @@ import { HistoryShortBid } from '../../Interface/history';
 import { NotificationComponent } from '../notification/notification.component';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { NotificationType } from '../../Enums/notification-type';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component({
   selector: 'app-auction',
@@ -14,6 +15,7 @@ import { NotificationType } from '../../Enums/notification-type';
 
 })
 export class AuctionComponent implements OnInit{
+  isMobile:boolean = false;
   connected:boolean = false;
   salle : Salle = {
     idSalle:0,
@@ -24,10 +26,13 @@ export class AuctionComponent implements OnInit{
   currentBid:number = 0;
   timer =0;
   historyBid:HistoryShortBid[] = [];
-  constructor(private auctionService:AuctionService,private renderer:Renderer2) {}
+  constructor(private auctionService:AuctionService,private renderer:Renderer2,private deviceDetector:DeviceDetectorService) {}
   ngOnInit(): void {
     this.callback();
     this.connectComponent();
+    if(this.deviceDetector.isMobile()){
+      this.isMobile = true
+    }
   }
   sendBid(value:number){
     console.log('sendBid : '+value)
@@ -82,7 +87,7 @@ export class AuctionComponent implements OnInit{
    * @param data
    */
   getWinner(data:any){
-    
+
   }
   /**
    *  Affiche la fin de l'enchere

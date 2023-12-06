@@ -1,8 +1,8 @@
-<form  class="bidForm_input bid_container" (submit)="submit()" [formGroup]="bidForm" [ngClass]="{'bidForm_blur':!isLogged()}">
-    <mat-form-field class="bid_input" >
+<form  class="bidForm_input bid_container" (submit)="submit()" [formGroup]="bidForm" >
+    <mat-form-field class="bid_input" [ngClass]="{'bidForm_blur':!isLogged()}" >
       <mat-label>Make a bid</mat-label>
       <input matInput type="number" id="bid_input" formControlName="bidInput" minlength="{{currentBid}}"/>
     </mat-form-field>
-    <button mat-raised-button color="primary" type="submit" id="bid_submit" [disabled]="!isLogged()">Submit</button>
+    <button [ngClass]="{'bidForm_blur':!isLogged()}" mat-raised-button color="primary" type="submit" id="bid_submit" [disabled]="!isLogged()">Submit</button>
+    <div #errorAuth *ngIf="!isLogged()" class="text-overlay"><p>Veuillez vous connecter pour participer à l'enchère</p></div>
 </form>
-<div #errorAuth *ngIf="!isLogged()" class="text-overlay"><p>Veuillez vous connecter pour participer à l'enchère</p></div>

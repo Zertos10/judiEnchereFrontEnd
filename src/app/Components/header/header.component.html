@@ -1,17 +1,17 @@
-<mat-toolbar color="primary">
-  <mat-toolbar-row class="nav-bar">
+<mat-toolbar color="primary" *ngIf="true;else mobile">
+  <!-- <mat-toolbar-row class="nav-bar"> -->
     <div class="nav-start">
-      <img src="assets/img/logo.jpg" alt="logo" class="logo">
       <div class="nav-buttons">
+        <img src="assets/img/logo.jpg" alt="logo" class="logo">
         <a mat-button routerLink="/home">Accueil</a>
         <a mat-button routerLink="/produit">Objets</a>
-        <a mat-button routerLink="/">A propos</a>
+        <a mat-button routerLink="/about">A propos</a>
       </div>
     </div>
     <button mat-icon-button class="profil-icon large-icon-button" [matMenuTriggerFor]="accountMenu">
       <mat-icon aria-hidden="false" aria-label="user icon" class="mat-icon-size">account_circle</mat-icon>
     </button>
-  </mat-toolbar-row>
+  <!-- </mat-toolbar-row> -->
 </mat-toolbar>
 
 <mat-menu #accountMenu="matMenu" >
@@ -27,4 +27,11 @@
 <ng-template #showAccountMenu>
   <button mat-menu-item routerLink="/account">Mon compte</button>
   <button mat-menu-item (click)="logout()">Se déconnecter</button>
+</ng-template>
+<ng-template #mobile>
+  <mat-toolbar>
+    <mat-toolbar-row>
+
+    </mat-toolbar-row>
+  </mat-toolbar>
 </ng-template>

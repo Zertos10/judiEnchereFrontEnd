@@ -21,6 +21,7 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { AuthInterceptor } from './Interceptor/auth.interceptor';
 import { AuctionModule } from './auction/auction.module';
+import { MobileDetectionDirective } from './Directives/mobile-detection.directive';
 
 const config: SocketIoConfig = { url: 'http://127.0.0.1:3000', options: {
   extraHeaders :{
@@ -36,6 +37,7 @@ const config: SocketIoConfig = { url: 'http://127.0.0.1:3000', options: {
     RegisterComponent,
     HomeComponent,
     FormValidatorDirective,
+    MobileDetectionDirective,
   ],
   imports: [
     BrowserModule,

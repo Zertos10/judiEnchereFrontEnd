@@ -10,6 +10,7 @@ import { AuctionComponent } from './Components/auction/auction.component';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { httpAuctionInterceptor } from './Interceptor';
 import { NotificationComponent } from './Components/notification/notification.component';
+import { MatCardModule } from '@angular/material/card';
 
 
 
@@ -24,7 +25,8 @@ import { NotificationComponent } from './Components/notification/notification.co
     DataObjectComponent,
     AuctionImageComponent,
     DisplayBidComponent,
-    NgScrollbarModule
+    NgScrollbarModule,
+    MatCardModule
   ],
   providers: [httpAuctionInterceptor,NotificationComponent],
   bootstrap: [AuctionComponent],
